@@ -27,62 +27,38 @@ public class EcommerceApplication {
             if (categoriaService.listarTodas().isEmpty()) {
         
                 
-                Categoria ropa = categoriaService.guardar(
-                    new Categoria(null, "Ropa masculina", "Indumentaria para hombre"));
-                Categoria ropaFem = categoriaService.guardar(
-                    new Categoria(null, "Ropa femenina", "Indumentaria para mujer"));
-                Categoria joyeria = categoriaService.guardar(
-                    new Categoria(null, "Joyería", "Anillos, collares y accesorios"));
-                Categoria electronica = categoriaService.guardar(
-                    new Categoria(null, "Electrónica", "Dispositivos y accesorios tecnológicos"));
+                Categoria cafe = categoriaService.guardar(
+                    new Categoria(null, "Café", "Bebidas calientes y frías"));
+                Categoria pasteleria = categoriaService.guardar(
+                    new Categoria(null, "Pastelería", "Medialunas, tortas y cookies"));
+                Categoria sandwiches = categoriaService.guardar(
+                    new Categoria(null, "Sandwiches", "Tostados y bocadillos"));
+               
 
-                // Ropa masculina
-                pedidoService.guardarProducto(new Producto(null, "Mochila plegable para notebook",
-                    109.95, 20, "https://fakestoreapi.com/img/81fPKd-2AYL._AC_SL1500_t.png", ropa));
-                pedidoService.guardarProducto(new Producto(null, "Camiseta slim fit manga larga",
-                    22.30, 50, "https://fakestoreapi.com/img/71-3HjGNDUL._AC_SY879._SX._UX._SY._UY_t.png", ropa));
-                pedidoService.guardarProducto(new Producto(null, "Campera de algodón",
-                    55.99, 30, "https://fakestoreapi.com/img/71li-ujtlUL._AC_UX679_t.png", ropa));
-                pedidoService.guardarProducto(new Producto(null, "Pantalón casual slim fit",
-                    15.99, 40, "https://fakestoreapi.com/img/71YXzeOuslL._AC_UY879_t.png", ropa));
+                pedidoService.guardarProducto(new Producto(null, "Latte art clásico",
+                    4.50, 30, "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80", cafe));
+                pedidoService.guardarProducto(new Producto(null, "Cappuccino",
+                    3.80, 40, "https://images.unsplash.com/photo-1618576230663-9714aecfb99a?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", cafe));
+                pedidoService.guardarProducto(new Producto(null, "Té",
+                    2.90, 25, "https://images.unsplash.com/photo-1571934811356-5cc061b6821f?q=80&w=867&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", cafe));
+                pedidoService.guardarProducto(new Producto(null, "Jugo natural de naranja",
+                    3.20, 20, "https://images.unsplash.com/photo-1600271886742-f049cd451bba?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", cafe));
 
-                // Joyería
-                pedidoService.guardarProducto(new Producto(null, "Pulsera dragón oro y plata",
-                    695.00, 5, "https://fakestoreapi.com/img/71pWzhdJNwL._AC_UL640_QL65_ML3_t.png", joyeria));
-                pedidoService.guardarProducto(new Producto(null, "Anillo de oro macizo micropavé",
-                    168.00, 8, "https://fakestoreapi.com/img/61sbMiUnoGL._AC_UL640_QL65_ML3_t.png", joyeria));
-                pedidoService.guardarProducto(new Producto(null, "Anillo de compromiso bañado en oro blanco",
-                    9.99, 15, "https://fakestoreapi.com/img/71YAIFU48IL._AC_UL640_QL65_ML3_t.png", joyeria));
-                pedidoService.guardarProducto(new Producto(null, "Aros dobles de acero inoxidable rosado",
-                    10.99, 12, "https://fakestoreapi.com/img/51UDEzMJVpL._AC_UL640_QL65_ML3_t.png", joyeria));
+                pedidoService.guardarProducto(new Producto(null, "Croissant",
+                    3.50, 18, "https://plus.unsplash.com/premium_photo-1692809723031-98c72b1871c7?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", pasteleria));
+                pedidoService.guardarProducto(new Producto(null, "Torta de chocolate",
+                    5.20, 15, "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80", pasteleria));
+                pedidoService.guardarProducto(new Producto(null, "Cookies",
+                    2.40, 22, "https://images.unsplash.com/photo-1622467827417-bbe2237067a9?q=80&w=774&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", pasteleria));
 
-                // Electrónica
-                pedidoService.guardarProducto(new Producto(null, "Disco externo portátil 2TB USB 3.0",
-                    64.00, 25, "https://fakestoreapi.com/img/61IBBVJvSDL._AC_SY879_t.png", electronica));
-                pedidoService.guardarProducto(new Producto(null, "SSD interno 1TB SATA III",
-                    109.00, 18, "https://fakestoreapi.com/img/61U7T1koQqL._AC_SX679_t.png", electronica));
-                pedidoService.guardarProducto(new Producto(null, "SSD 256GB 3D NAND SATA III",
-                    109.00, 22, "https://fakestoreapi.com/img/71kWymZ+c+L._AC_SX679_t.png", electronica));
-                pedidoService.guardarProducto(new Producto(null, "Disco externo 4TB para PlayStation 4",
-                    114.00, 10, "https://fakestoreapi.com/img/61mtL65D4cL._AC_SX679_t.png", electronica));
-                pedidoService.guardarProducto(new Producto(null, "Monitor Full HD 21.5\" IPS",
-                    599.00, 7, "https://fakestoreapi.com/img/81QpkIctqPL._AC_SX679_t.png", electronica));
-                pedidoService.guardarProducto(new Producto(null, "Monitor curvo gaming 49\" 144Hz QLED",
-                    999.99, 4, "https://fakestoreapi.com/img/81Zt42ioCgL._AC_SX679_t.png", electronica));
+                pedidoService.guardarProducto(new Producto(null, "Croissant de jamón y queso",
+                    6.90, 16, "https://plus.unsplash.com/premium_photo-1692913216152-790e80ddc9e8?q=80&w=387&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", sandwiches));
+                pedidoService.guardarProducto(new Producto(null, "Tostado de jamón y queso",
+                    5.70, 20, "https://images.unsplash.com/photo-1641848421637-713a3eb9c6cc?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", sandwiches));
+                pedidoService.guardarProducto(new Producto(null, "Avocado Toast",
+                    3.00, 14, "https://images.unsplash.com/photo-1687276287139-88f7333c8ca4?q=80&w=464&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D", sandwiches));
+              
 
-                // Ropa femenina
-                pedidoService.guardarProducto(new Producto(null, "Campera 3 en 1 para nieve",
-                    56.99, 20, "https://fakestoreapi.com/img/51Y5NI-I5jL._AC_UX679_t.png", ropaFem));
-                pedidoService.guardarProducto(new Producto(null, "Campera moto cuero sintético con capucha",
-                    29.95, 35, "https://fakestoreapi.com/img/81XH0e8fefL._AC_UY879_t.png", ropaFem));
-                pedidoService.guardarProducto(new Producto(null, "Campera impermeable con capucha",
-                    39.99, 28, "https://fakestoreapi.com/img/71HblAHs5xL._AC_UY879_-2t.png", ropaFem));
-                pedidoService.guardarProducto(new Producto(null, "Remera manga corta escote bote",
-                    9.85, 45, "https://fakestoreapi.com/img/71z3kpMAYsL._AC_UY879_t.png", ropaFem));
-                pedidoService.guardarProducto(new Producto(null, "Remera deportiva manga corta",
-                    7.95, 50, "https://fakestoreapi.com/img/51eg55uWmdL._AC_UX679_t.png", ropaFem));
-                pedidoService.guardarProducto(new Producto(null, "Remera casual de algodón manga corta",
-                    12.99, 38, "https://fakestoreapi.com/img/61pHAEJ4NML._AC_UX679_t.png", ropaFem));
             }
         };
     }
